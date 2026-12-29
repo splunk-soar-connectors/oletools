@@ -21,13 +21,11 @@ from oletools import olevba
 
 
 class RetVal(tuple):
-
     def __new__(cls, val1, val2=None):
         return tuple.__new__(RetVal, (val1, val2))
 
 
 class OletoolsConnector(BaseConnector):
-
     def __init__(self):
 
         # Call the BaseConnectors init first
@@ -78,10 +76,12 @@ class OletoolsConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
         summary = action_result.update_summary({})
 
-        vault_id = param['vault_id']
+        vault_id = param["vault_id"]
 
         try:
-            success, message, info = vault.vault_info(vault_id=vault_id, container_id=self.get_container_id(), trace=True)
+            success, message, info = vault.vault_info(
+                vault_id=vault_id, container_id=self.get_container_id(), trace=True
+            )
             if phantom.is_fail(success):
                 return action_result.set_status(phantom.APP_ERROR, message)
             info = list(info)
@@ -98,10 +98,7 @@ class OletoolsConnector(BaseConnector):
             oid = oletools.oleid.OleID(vault_path)
             indicators = oid.check()
 
-            result = {
-                "oleid": {},
-                "mraptor": {}
-            }
+            result = {"oleid": {}, "mraptor": {}}
 
             for i in indicators:
                 result["oleid"][i.id] = {"id": i.id, "name": i.name, "value": str(i.value)}
@@ -110,13 +107,13 @@ class OletoolsConnector(BaseConnector):
 
             vba_parser = olevba.VBA_Parser(filename=vault_path)
             if vba_parser.detect_vba_macros():
-                vba_code_all_modules = ''
+                vba_code_all_modules = ""
                 vba_code_all_modules = vba_parser.get_vba_code_all_modules()
 
                 mraptor = MacroRaptor(vba_code_all_modules)
                 mraptor.scan()
                 result["mraptor"] = mraptor.__dict__
-                summary['suspicious'] = mraptor.suspicious
+                summary["suspicious"] = mraptor.suspicious
         except Exception as e:
             error_msg = self._get_error_message_from_exception(e)
             return action_result.set_status(phantom.APP_ERROR, error_msg)
@@ -124,7 +121,7 @@ class OletoolsConnector(BaseConnector):
         action_result.add_data(result)
 
         # Add a dictionary that is made up of the most important values from data into the summary
-        if not summary.get('suspicious'):
+        if not summary.get("suspicious"):
             summary["suspicious"] = False
 
         # Return success, no need to set the message, only the status
@@ -139,10 +136,10 @@ class OletoolsConnector(BaseConnector):
 
         self.debug_print("action_id: {}".format(self.get_action_identifier()))
 
-        if action_id == 'test_connectivity':
+        if action_id == "test_connectivity":
             ret_val = self._handle_test_connectivity(param)
 
-        elif action_id == 'mraptor_scan':
+        elif action_id == "mraptor_scan":
             ret_val = self._handle_mraptor_scan(param)
 
         return ret_val
@@ -167,9 +164,9 @@ def main():
 
     argparser = argparse.ArgumentParser()
 
-    argparser.add_argument('input_test_json', help='Input Test JSON file')
-    argparser.add_argument('-u', '--username', help='username', required=False)
-    argparser.add_argument('-p', '--password', help='password', required=False)
+    argparser.add_argument("input_test_json", help="Input Test JSON file")
+    argparser.add_argument("-u", "--username", help="username", required=False)
+    argparser.add_argument("-p", "--password", help="password", required=False)
 
     args = argparser.parse_args()
     session_id = None
@@ -178,31 +175,31 @@ def main():
     password = args.password
 
     if username is not None and password is None:
-
         # User specified a username but not a password, so ask
         import getpass
+
         password = getpass.getpass("Password: ")
 
     if username and password:
         try:
-            login_url = OletoolsConnector._get_phantom_base_url() + '/login'
+            login_url = OletoolsConnector._get_phantom_base_url() + "/login"
 
             print("Accessing the Login page")
             r = requests.get(login_url, verify=False)
-            csrftoken = r.cookies['csrftoken']
+            csrftoken = r.cookies["csrftoken"]
 
             data = dict()
-            data['username'] = username
-            data['password'] = password
-            data['csrfmiddlewaretoken'] = csrftoken
+            data["username"] = username
+            data["password"] = password
+            data["csrfmiddlewaretoken"] = csrftoken
 
             headers = dict()
-            headers['Cookie'] = 'csrftoken=' + csrftoken
-            headers['Referer'] = login_url
+            headers["Cookie"] = "csrftoken=" + csrftoken
+            headers["Referer"] = login_url
 
             print("Logging into Platform to get the session id")
             r2 = requests.post(login_url, verify=False, data=data, headers=headers)
-            session_id = r2.cookies['sessionid']
+            session_id = r2.cookies["sessionid"]
         except Exception as e:
             print("Unable to get session id from the platform. Error: " + str(e))
             exit(1)
@@ -216,8 +213,8 @@ def main():
         connector.print_progress_message = True
 
         if session_id is not None:
-            in_json['user_session_token'] = session_id
-            connector._set_csrf_info(csrftoken, headers['Referer'])
+            in_json["user_session_token"] = session_id
+            connector._set_csrf_info(csrftoken, headers["Referer"])
 
         ret_val = connector._handle_action(json.dumps(in_json), None)
         print(json.dumps(json.loads(ret_val), indent=4))
@@ -225,5 +222,5 @@ def main():
     exit(0)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
