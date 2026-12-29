@@ -4,20 +4,20 @@
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 
 # Python 3 Compatibility imports
-from __future__ import print_function, unicode_literals
 
 # Phantom App imports
-import phantom.app as phantom
-from phantom.base_connector import BaseConnector
-from phantom.action_result import ActionResult
-from phantom import vault
-
-from oletools_consts import *
-import requests
 import json
+
+import phantom.app as phantom
+import requests
+from phantom import vault
+from phantom.action_result import ActionResult
+from phantom.base_connector import BaseConnector
+
 import oletools.oleid
-from oletools.mraptor import MacroRaptor
 from oletools import olevba
+from oletools.mraptor import MacroRaptor
+from oletools_consts import *
 
 
 class RetVal(tuple):
@@ -29,7 +29,7 @@ class OletoolsConnector(BaseConnector):
     def __init__(self):
 
         # Call the BaseConnectors init first
-        super(OletoolsConnector, self).__init__()
+        super().__init__()
 
         self._state = None
 
@@ -55,9 +55,9 @@ class OletoolsConnector(BaseConnector):
 
         try:
             if error_code in ERR_CODE_MSG:
-                error_text = "Error Message: {}".format(error_msg)
+                error_text = f"Error Message: {error_msg}"
             else:
-                error_text = "Error Code: {}. Error Message: {}".format(error_code, error_msg)
+                error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
         except:
             self.debug_print(PARSE_ERR_MSG)
             error_text = PARSE_ERR_MSG
@@ -72,7 +72,7 @@ class OletoolsConnector(BaseConnector):
         return action_result.set_status(phantom.APP_SUCCESS)
 
     def _handle_mraptor_scan(self, param):
-        self.save_progress("In action handler for: {0}".format(self.get_action_identifier()))
+        self.save_progress(f"In action handler for: {self.get_action_identifier()}")
         action_result = self.add_action_result(ActionResult(dict(param)))
         summary = action_result.update_summary({})
 
@@ -134,7 +134,7 @@ class OletoolsConnector(BaseConnector):
         # Get the action that we are supposed to execute for this App Run
         action_id = self.get_action_identifier()
 
-        self.debug_print("action_id: {}".format(self.get_action_identifier()))
+        self.debug_print(f"action_id: {self.get_action_identifier()}")
 
         if action_id == "test_connectivity":
             ret_val = self._handle_test_connectivity(param)
@@ -157,8 +157,9 @@ class OletoolsConnector(BaseConnector):
 
 
 def main():
-    import pudb
     import argparse
+
+    import pudb
 
     pudb.set_trace()
 
