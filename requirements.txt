@@ -1,0 +1,14 @@
+--no-index
+--only-binary=:all:
+--find-links wheels
+cffi==2.0.0 ; python_version == "3.9"
+colorclass==2.2.0 ; python_version == "3.9"
+cryptography==51.0.1 ; python_version == "3.9"
+easygui==0.98.3 ; python_version == "3.9"
+msoffcrypto-tool==5.4.2 ; python_version == "3.9"
+olefile==0.46 ; python_version == "3.9"
+oletools==0.60 ; python_version == "3.9"
+pcodedmp==1.2.6 ; python_version == "3.9"
+pycparser==2.22 ; python_version == "3.9"
+pyparsing==2.4.7 ; python_version == "3.9"
+typing-extensions==4.15.0 ; python_version == "3.9"

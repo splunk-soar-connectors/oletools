@@ -15,7 +15,7 @@
     "utctime_updated": "2021-07-01T09:01:24.184114Z",
     "package_name": "phantom_oletools",
     "main_module": "oletools_connector.py",
-    "min_phantom_version": "4.9.39220",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "pip_dependencies": {
         "wheel": [
@@ -30,6 +30,56 @@
             {
                 "module": "oletools",
                 "input_file": "wheels/oletools-0.60-py2.py3-none-any.whl"
+            }
+        ]
+    },
+    "pip39_dependencies": {
+        "wheel": [
+            {
+                "module": "cffi",
+                "input_file": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+                "input_file_aarch64": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.whl"
+            },
+            {
+                "module": "colorclass",
+                "input_file": "wheels/py3/colorclass-2.2.0-py3-none-any.whl"
+            },
+            {
+                "module": "cryptography",
+                "input_file": "wheels/py39/cryptography-51.0.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+                "input_file_aarch64": "wheels/py39/cryptography-51.0.1-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl"
+            },
+            {
+                "module": "easygui",
+                "input_file": "wheels/shared/easygui-0.98.3-py2.py3-none-any.whl"
+            },
+            {
+                "module": "msoffcrypto_tool",
+                "input_file": "wheels/py3/msoffcrypto_tool-5.4.2-py3-none-any.whl"
+            },
+            {
+                "module": "olefile",
+                "input_file": "wheels/shared/olefile-0.46-py2.py3-none-any.whl"
+            },
+            {
+                "module": "oletools",
+                "input_file": "wheels/oletools-0.60-py2.py3-none-any.whl"
+            },
+            {
+                "module": "pcodedmp",
+                "input_file": "wheels/shared/pcodedmp-1.2.6-py2.py3-none-any.whl"
+            },
+            {
+                "module": "pycparser",
+                "input_file": "wheels/py3/pycparser-2.22-py3-none-any.whl"
+            },
+            {
+                "module": "pyparsing",
+                "input_file": "wheels/shared/pyparsing-2.4.7-py2.py3-none-any.whl"
+            },
+            {
+                "module": "typing_extensions",
+                "input_file": "wheels/py3/typing_extensions-4.15.0-py3-none-any.whl"
             }
         ]
     },
