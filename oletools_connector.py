@@ -15,9 +15,9 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 import oletools.oleid
+import oletools_consts as consts
 from oletools import olevba
 from oletools.mraptor import MacroRaptor
-from oletools_consts import *
 
 
 class RetVal(tuple):
@@ -39,8 +39,8 @@ class OletoolsConnector(BaseConnector):
         :param e: Exception object
         :return: error message
         """
-        error_code = ERR_CODE_MSG
-        error_msg = ERR_MSG_UNAVAILABLE
+        error_code = consts.ERR_CODE_MSG
+        error_msg = consts.ERR_MSG_UNAVAILABLE
 
         try:
             if hasattr(e, "args"):
@@ -48,19 +48,19 @@ class OletoolsConnector(BaseConnector):
                     error_code = e.args[0]
                     error_msg = e.args[1]
                 elif len(e.args) == 1:
-                    error_code = ERR_CODE_MSG
+                    error_code = consts.ERR_CODE_MSG
                     error_msg = e.args[0]
         except:
             pass
 
         try:
-            if error_code in ERR_CODE_MSG:
+            if error_code in consts.ERR_CODE_MSG:
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
         except:
-            self.debug_print(PARSE_ERR_MSG)
-            error_text = PARSE_ERR_MSG
+            self.debug_print(consts.PARSE_ERR_MSG)
+            error_text = consts.PARSE_ERR_MSG
 
         return error_text
 
@@ -92,7 +92,9 @@ class OletoolsConnector(BaseConnector):
         # phantom vault file path
         vault_path = info[0].get("path")
         if not vault_path:
-            return action_result.set_status(phantom.APP_ERROR, OLETOOLS_ERR_UNABLE_TO_FETCH_FILE)
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.OLETOOLS_ERR_UNABLE_TO_FETCH_FILE
+            )
 
         try:
             oid = oletools.oleid.OleID(vault_path)
