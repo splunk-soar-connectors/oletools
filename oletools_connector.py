@@ -50,7 +50,7 @@ class OletoolsConnector(BaseConnector):
                 elif len(e.args) == 1:
                     error_code = consts.ERR_CODE_MSG
                     error_msg = e.args[0]
-        except:
+        except BaseException:
             pass
 
         try:
@@ -58,7 +58,7 @@ class OletoolsConnector(BaseConnector):
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
-        except:
+        except BaseException:
             self.debug_print(consts.PARSE_ERR_MSG)
             error_text = consts.PARSE_ERR_MSG
 
