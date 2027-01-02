@@ -7,7 +7,7 @@
     "logo": "logo_splunk.svg",
     "logo_dark": "logo_splunk_dark.svg",
     "product_name": "oletools",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
     "product_version_regex": ".*",
     "publisher": "Splunk Community",
     "license": "Copyright (c) 2021-2026 Splunk Inc.",
@@ -43,6 +43,56 @@
             {
                 "module": "colorclass",
                 "input_file": "wheels/py3/colorclass-2.2.0-py3-none-any.whl"
+            },
+            {
+                "module": "cryptography",
+                "input_file": "wheels/py39/cryptography-51.0.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+                "input_file_aarch64": "wheels/py39/cryptography-51.0.1-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl"
+            },
+            {
+                "module": "easygui",
+                "input_file": "wheels/shared/easygui-0.98.3-py2.py3-none-any.whl"
+            },
+            {
+                "module": "msoffcrypto_tool",
+                "input_file": "wheels/py3/msoffcrypto_tool-5.4.2-py3-none-any.whl"
+            },
+            {
+                "module": "olefile",
+                "input_file": "wheels/shared/olefile-0.46-py2.py3-none-any.whl"
+            },
+            {
+                "module": "oletools",
+                "input_file": "wheels/oletools-0.60-py2.py3-none-any.whl"
+            },
+            {
+                "module": "pcodedmp",
+                "input_file": "wheels/shared/pcodedmp-1.2.6-py2.py3-none-any.whl"
+            },
+            {
+                "module": "pycparser",
+                "input_file": "wheels/py3/pycparser-2.22-py3-none-any.whl"
+            },
+            {
+                "module": "pyparsing",
+                "input_file": "wheels/shared/pyparsing-2.4.7-py2.py3-none-any.whl"
+            },
+            {
+                "module": "typing_extensions",
+                "input_file": "wheels/py3/typing_extensions-4.15.0-py3-none-any.whl"
+            }
+        ]
+    },
+    "pip313_dependencies": {
+        "wheel": [
+            {
+                "module": "cffi",
+                "input_file": "wheels/py313/cffi-2.0.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py313/cffi-2.0.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
+            },
+            {
+                "module": "colorclass",
+                "input_file": "wheels/shared/colorclass-2.2.2-py2.py3-none-any.whl"
             },
             {
                 "module": "cryptography",
